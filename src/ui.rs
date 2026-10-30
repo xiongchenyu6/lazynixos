@@ -229,10 +229,7 @@ fn render_status(f: &mut Frame, app: &App, area: Rect) {
                 .fg(Color::White)
                 .add_modifier(Modifier::BOLD),
         )
-    } else if let Some(ra) = app
-        .selected_host()
-        .and_then(|h| app.running_actions.get(h))
-    {
+    } else if let Some(ra) = app.selected_host().and_then(|h| app.running_actions.get(h)) {
         Span::styled(
             format!(" \u{25CF} Running: {} ", ra.command),
             Style::default()
